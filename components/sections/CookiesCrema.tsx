@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { ProductModal } from '@/components/ui/ProductModal'
+import { AvailabilityNote } from '@/components/ui/AvailabilityNote'
 import type { MenuItem } from '@/types'
 
 const NEW_COOKIES: MenuItem[] = [
@@ -100,9 +101,12 @@ export function CookiesCrema() {
                   {cookie.description}
                 </p>
                 <div className="flex items-center justify-between mt-auto pt-2">
-                  <p className="font-black text-base text-brand-copper">
-                    R$ {cookie.price.toFixed(2).replace('.', ',')}
-                  </p>
+                  <div className="flex flex-col gap-1.5 min-w-0">
+                    <p className="font-black text-base text-brand-copper">
+                      R$ {cookie.price.toFixed(2).replace('.', ',')}
+                    </p>
+                    <AvailabilityNote />
+                  </div>
                   {/* Stamp */}
                   <div className="flex-shrink-0" style={{ width: 42, height: 42, transform: 'rotate(-12deg)' }}>
                     <Image

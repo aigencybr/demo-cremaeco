@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { MenuItem } from '@/types'
 import { formatPrice } from '@/lib/utils'
+import { AvailabilityNote } from './AvailabilityNote'
 
 interface MenuCardProps {
   item: MenuItem
@@ -60,9 +61,12 @@ export function MenuCard({ item, variant = 'full', onClick }: MenuCardProps) {
             {item.description}
           </p>
         )}
-        <p className="font-black text-lg text-brand-copper mt-auto pt-2">
-          {formatPrice(item.price)}
-        </p>
+        <div className="flex items-baseline justify-between gap-3 mt-auto pt-2">
+          <p className="font-black text-lg text-brand-copper">
+            {formatPrice(item.price)}
+          </p>
+          {item.category === 'doce' && <AvailabilityNote />}
+        </div>
       </div>
     </article>
   )

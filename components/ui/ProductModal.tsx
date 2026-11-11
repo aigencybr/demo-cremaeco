@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import Image from 'next/image'
 import type { MenuItem } from '@/types'
 import { formatPrice } from '@/lib/utils'
+import { AvailabilityNote } from './AvailabilityNote'
 
 const CATEGORY_LABELS: Record<string, string> = {
   quente: 'Quente',
@@ -84,9 +85,12 @@ export function ProductModal({ item, onClose }: ProductModalProps) {
             </p>
           )}
 
-          <p className="font-body font-black text-2xl text-brand-copper mt-2">
-            {formatPrice(item.price)}
-          </p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mt-2">
+            <p className="font-body font-black text-2xl text-brand-copper">
+              {formatPrice(item.price)}
+            </p>
+            {item.category === 'doce' && <AvailabilityNote />}
+          </div>
         </div>
       </div>
     </div>
