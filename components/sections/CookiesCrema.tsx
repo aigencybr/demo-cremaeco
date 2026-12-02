@@ -18,16 +18,6 @@ const NEW_COOKIES: MenuItem[] = [
     position: 80,
   },
   {
-    id: 'cookie-red-velvet',
-    name: 'Cookie Red Velvet',
-    description: 'Cookie de massa aveludada de cacau, macio por dentro, com gotas de chocolate branco derretendo em cada mordida',
-    price: 17.90,
-    category: 'doce',
-    image_url: '/cookie-red-velvet.jpg',
-    highlight: true,
-    position: 81,
-  },
-  {
     id: 'cookie-chocotella',
     name: 'Cookie Chocotella',
     description: 'Cookie de chocolate crocante por fora, recheado com generosa camada de Nutella derretendo por dentro',
@@ -66,7 +56,7 @@ export function CookiesCrema() {
           <div className="w-10 h-px bg-brand-gold mx-auto mt-2" />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-12 max-w-2xl mx-auto">
           {NEW_COOKIES.map((cookie) => (
             <article
               key={cookie.id}
